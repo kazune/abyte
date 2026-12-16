@@ -1,4 +1,5 @@
-CFLAGS ?= -O2
+CFLAGS ?= -Wall -Wextra -pedantic
+OPTFLAGS ?= -O2
 BATS ?= bats
 
 .PHONY: all test clean
@@ -6,7 +7,7 @@ BATS ?= bats
 all: abyte
 
 abyte: abyte.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c17 $(LDFLAGS) -o $@ abyte.c $(LDLIBS)
+	$(CC) $(CPPFLAGS) $(OPTFLAGS) $(CFLAGS) -std=c17 $(LDFLAGS) -o $@ abyte.c $(LDLIBS)
 
 test: abyte
 	$(BATS) tests/cli.bats
