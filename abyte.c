@@ -151,6 +151,21 @@ main(int argc, char **argv)
 	int index = 1;
 	bool prohibited[BYTE_COUNT] = { false };
 
+	if (argc == 2) {
+		const char *message = NULL;
+
+		if (strcmp(argv[1], "--version") == 0) {
+			message = "abyte 0.1.0-dev\n";
+		} else if (strcmp(argv[1], "--help") == 0) {
+			message = "Usage: abyte (-f | -k) [-c] [--] SET\n";
+		}
+		if (message != NULL) {
+			if (!write_all((const unsigned char *)message, strlen(message))) {
+				return io_error("stdout");
+			}
+			return SUCCESS;
+		}
+	}
 	for (; index < argc && argv[index][0] == '-' && argv[index][1]; ++index) {
 		if (strcmp(argv[index], "--") == 0) {
 			++index;

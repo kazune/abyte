@@ -82,6 +82,28 @@ assert_transfer() {
 	done
 }
 
+@test "standalone help and version print one line without reading stdin" {
+	printf 'abyte 0.1.0-dev\n' >"$expected"
+	"$abyte" --version 0<&- >"$actual" 2>"$diagnostic"
+	cmp "$expected" "$actual"
+	[ ! -s "$diagnostic" ]
+
+	printf 'Usage: abyte (-f | -k) [-c] [--] SET\n' >"$expected"
+	"$abyte" --help 0<&- >"$actual" 2>"$diagnostic"
+	cmp "$expected" "$actual"
+	[ ! -s "$diagnostic" ]
+}
+
+@test "help and version require one exact argument" {
+	printf 'input' >"$input"
+	: >"$expected"
+	assert_transfer 2 --hel
+	assert_transfer 2 --version=x
+	assert_transfer 2 --version extra
+	assert_transfer 2 --help --help
+	assert_transfer 2 -k --help
+}
+
 @test "options must precede SET and may appear only once" {
 	printf 'input' >"$input"
 	: >"$expected"

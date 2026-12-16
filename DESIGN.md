@@ -11,6 +11,13 @@ stdin から stdout への透過的な転送を行いながら、指定された
 コマンド名は暫定的に abyte とする。
 
 abyte (-f | -k) [-c] [--] SET
+abyte --version
+abyte --help
+
+`--version` または `--help` に完全一致する引数が1個だけ渡された場合、stdin を読まず、stdout に1行出力して終了ステータス `0` を返す。
+`--version` は `abyte 0.1.0-dev` を出力する。
+`--help` は `Usage: abyte (-f | -k) [-c] [--] SET` を出力する。
+それ以外の引数列は通常のオプションと集合の解析規則に従う。
 
 オプション	意味
 -f	Fail fast：違反検出時に即時終了
