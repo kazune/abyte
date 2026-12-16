@@ -46,7 +46,11 @@ assert_transfer() {
 
 @test "fail fast stops an infinite input stream at the first newline" {
 	printf 'line' >"$expected"
-	run bash -c 'set +o pipefail; yes line 2>/dev/null | "$1" -f -- "$2" >"$3"' bash "$abyte" '\n' "$actual"
+	run bash -c '
+		set +o pipefail
+		yes line 2>/dev/null | "$1" -f -- "$2" | { head -c 100; cat >/dev/null; } >"$3"
+		exit "${PIPESTATUS[1]}"
+	' bash "$abyte" '\n' "$actual"
 	[ "$status" -eq 1 ]
 	cmp "$expected" "$actual"
 	[ -z "$output" ]
