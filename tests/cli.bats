@@ -99,7 +99,7 @@ assert_transfer() {
 }
 
 @test "standalone help and version print one line without reading stdin" {
-	printf 'abyte 0.1.0-dev\n' >"$expected"
+	printf 'abyte 0.1.0\n' >"$expected"
 	"$abyte" --version 0<&- >"$actual" 2>"$diagnostic"
 	cmp "$expected" "$actual"
 	[ ! -s "$diagnostic" ]

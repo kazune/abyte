@@ -155,7 +155,7 @@ main(int argc, char **argv)
 		const char *message = NULL;
 
 		if (strcmp(argv[1], "--version") == 0) {
-			message = "abyte 0.1.0-dev\n";
+			message = "abyte 0.1.0\n";
 		} else if (strcmp(argv[1], "--help") == 0) {
 			message = "Usage: abyte (-f | -k) [-c] [--] SET\n";
 		}
