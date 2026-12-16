@@ -1,8 +1,9 @@
 CFLAGS ?= -Wall -Wextra -pedantic
 OPTFLAGS ?= -O2
 BATS ?= bats
+SHELLCHECK ?= shellcheck
 
-.PHONY: all test clean
+.PHONY: all test lint clean
 
 all: abyte
 
@@ -11,6 +12,9 @@ abyte: abyte.c
 
 test: abyte
 	$(BATS) tests/cli.bats
+
+lint:
+	$(SHELLCHECK) tests/cli.bats
 
 clean:
 	$(RM) abyte

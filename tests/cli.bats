@@ -69,7 +69,7 @@ assert_transfer() {
     assert_transfer 1 -k -- '\-'
     printf '\\\n\r\t' >"$input"
     : >"$expected"
-    assert_transfer 1 -f '\\'
+    assert_transfer 1 -f $'\\\\'
     cp "$input" "$expected"
     assert_transfer 0 -kc '\\\n\r\t'
 }
@@ -77,7 +77,7 @@ assert_transfer() {
 @test "invalid sets fail before transferring input" {
     printf 'input' >"$input"
     : >"$expected"
-    for set in '\00' '\400' '\q' '\' 'z-a' 'a-b-c' 'a-' '-a'; do
+    for set in '\00' '\400' '\q' $'\\' 'z-a' 'a-b-c' 'a-' '-a'; do
         assert_transfer 2 -k -- "$set"
     done
 }
