@@ -28,7 +28,7 @@ assert_transfer() {
 }
 
 @test "fail fast writes only the prefix at a block boundary" {
-    dd if=/dev/zero of="$expected" bs=8192 count=1 2>/dev/null
+    dd if=/dev/zero of="$expected" bs=65536 count=1 2>/dev/null
     cp "$expected" "$input"
     printf 'Xtail' >>"$input"
     assert_transfer 1 -f X

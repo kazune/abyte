@@ -6,7 +6,7 @@
 #include <string.h>
 #include <unistd.h>
 
-enum { BYTE_COUNT = 256, BUFFER_SIZE = 8192 };
+enum { BYTE_COUNT = 256, BUFFER_SIZE = 64 * 1024 };
 enum { SUCCESS = 0, VIOLATION = 1, ERROR = 2 };
 
 static int
