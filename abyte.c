@@ -9,19 +9,22 @@
 enum { BYTE_COUNT = 256, BUFFER_SIZE = 8192 };
 enum { SUCCESS = 0, VIOLATION = 1, ERROR = 2 };
 
-static int diagnostic(const char *message)
+static int
+diagnostic(const char *message)
 {
     fprintf(stderr, "abyte: %s\n", message);
     return ERROR;
 }
 
-static int io_error(const char *stream)
+static int
+io_error(const char *stream)
 {
     fprintf(stderr, "abyte: %s: %s\n", stream, strerror(errno));
     return ERROR;
 }
 
-static int parse_byte(const unsigned char **cursor)
+static int
+parse_byte(const unsigned char **cursor)
 {
     const unsigned char *p = *cursor;
     int value = *p;
@@ -52,7 +55,8 @@ static int parse_byte(const unsigned char **cursor)
     return value;
 }
 
-static bool parse_set(const char *argument, bool prohibited[BYTE_COUNT])
+static bool
+parse_set(const char *argument, bool prohibited[BYTE_COUNT])
 {
     const unsigned char *cursor = (const unsigned char *)argument;
 
@@ -73,7 +77,8 @@ static bool parse_set(const char *argument, bool prohibited[BYTE_COUNT])
     return true;
 }
 
-static bool write_all(const unsigned char *buffer, size_t length)
+static bool
+write_all(const unsigned char *buffer, size_t length)
 {
     while (length > 0) {
         ssize_t written = write(STDOUT_FILENO, buffer, length);
@@ -90,7 +95,8 @@ static bool write_all(const unsigned char *buffer, size_t length)
     return true;
 }
 
-static int transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
+static int
+transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
 {
     unsigned char buffer[BUFFER_SIZE];
     bool violation = false;
@@ -120,7 +126,8 @@ static int transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
     }
 }
 
-int main(int argc, char **argv)
+int
+main(int argc, char **argv)
 {
     bool fail_fast = false;
     bool keep_going = false;
