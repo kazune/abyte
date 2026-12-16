@@ -10,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Bats
+      - name: Install Bats and ShellCheck
         run: |
           sudo apt-get update
-          sudo apt-get install -y bats
+          sudo apt-get install -y bats shellcheck
+      - name: Run ShellCheck
+        run: make lint
       - name: Run CLI tests
         run: make test
