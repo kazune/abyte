@@ -1,3 +1,7 @@
+setup_file() {
+	export BATS_TEST_TIMEOUT=5
+}
+
 setup() {
 	abyte="$BATS_TEST_DIRNAME/../abyte"
 	input="$BATS_TEST_TMPDIR/input"
@@ -38,6 +42,14 @@ assert_transfer() {
 	printf '\000tail' >"$input"
 	: >"$expected"
 	assert_transfer 1 -f '\000'
+}
+
+@test "fail fast stops an infinite input stream at the first newline" {
+	printf 'line' >"$expected"
+	run bash -c 'set +o pipefail; yes line 2>/dev/null | "$1" -f -- "$2" >"$3"' bash "$abyte" '\n' "$actual"
+	[ "$status" -eq 1 ]
+	cmp "$expected" "$actual"
+	[ -z "$output" ]
 }
 
 @test "empty and complemented sets handle empty and nonempty input" {
