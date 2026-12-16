@@ -92,8 +92,7 @@ write_all(const unsigned char *buffer, size_t length)
 
         if (written < 0 && errno == EINTR) {
             continue;
-        }
-        if (written <= 0) {
+        } else if (written <= 0) {
             if (written == 0) {
                 errno = EIO;
             }
