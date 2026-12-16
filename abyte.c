@@ -89,6 +89,7 @@ write_all(const unsigned char *buffer, size_t length)
 {
     while (length > 0) {
         ssize_t written = write(STDOUT_FILENO, buffer, length);
+
         if (written < 0 && errno == EINTR) {
             continue;
         }
@@ -124,6 +125,7 @@ transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
         length = (size_t)count;
         if (!violation) {
             size_t index = 0;
+
             while (index < length && !prohibited[buffer[index]]) {
                 ++index;
             }
@@ -157,6 +159,7 @@ main(int argc, char **argv)
         }
         for (const char *option = argv[index] + 1; *option; ++option) {
             bool *seen;
+
             switch (*option) {
             case 'f': seen = &fail_fast; break;
             case 'k': seen = &keep_going; break;
