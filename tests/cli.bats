@@ -109,8 +109,18 @@ assert_transfer() {
 }
 
 @test "closed downstream pipe terminates with SIGPIPE" {
+    local launcher="$BATS_TEST_TMPDIR/default-sigpipe"
+
+    cc -std=c17 -o "$launcher" "$BATS_TEST_DIRNAME/default-sigpipe.c"
     dd if=/dev/zero of="$input" bs=65536 count=32 2>/dev/null
-    run bash -o pipefail -c '"$1" -k "" <"$2" | true' bash "$abyte" "$input"
+    run bash -o pipefail -c '"$1" "$2" -k "" <"$3" | true' bash "$launcher" "$abyte" "$input"
     [ "$status" -eq 141 ]
     [ -z "$output" ]
+}
+
+@test "closed downstream pipe is a write error when the caller ignores SIGPIPE" {
+    dd if=/dev/zero of="$input" bs=65536 count=32 2>/dev/null
+    run bash -o pipefail -c 'trap "" PIPE; "$1" -k "" <"$2" 2>"$3" | true' bash "$abyte" "$input" "$diagnostic"
+    [ "$status" -eq 2 ]
+    [ -s "$diagnostic" ]
 }
