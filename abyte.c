@@ -65,10 +65,11 @@ parse_set(const char *argument, bool prohibited[BYTE_COUNT])
 
     while (*cursor != '\0') {
         int first = parse_byte(&cursor);
+        int last = first;
+
         if (first < 0) {
             return false;
         }
-        int last = first;
         if (*cursor == '-') {
             ++cursor;
             last = parse_byte(&cursor);
@@ -111,6 +112,8 @@ transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
 
     for (;;) {
         ssize_t count = read(STDIN_FILENO, buffer, sizeof buffer);
+        size_t length;
+
         if (count < 0 && errno == EINTR) {
             continue;
         } else if (count < 0) {
@@ -118,8 +121,7 @@ transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
         } else if (count == 0) {
             return violation ? VIOLATION : SUCCESS;
         }
-
-        size_t length = (size_t)count;
+        length = (size_t)count;
         if (!violation) {
             size_t index = 0;
             while (index < length && !prohibited[buffer[index]]) {
@@ -146,6 +148,7 @@ main(int argc, char **argv)
     bool keep_going = false;
     bool complement = false;
     int index = 1;
+    bool prohibited[BYTE_COUNT] = { false };
 
     for (; index < argc && argv[index][0] == '-' && argv[index][1]; ++index) {
         if (strcmp(argv[index], "--") == 0) {
@@ -169,8 +172,6 @@ main(int argc, char **argv)
     if (fail_fast == keep_going || argc - index != 1) {
         return diagnostic("usage: abyte (-f | -k) [-c] [--] SET");
     }
-
-    bool prohibited[BYTE_COUNT] = { false };
     if (!parse_set(argv[index], prohibited)) {
         return diagnostic("invalid SET");
     }
@@ -179,6 +180,5 @@ main(int argc, char **argv)
             prohibited[value] = !prohibited[value];
         }
     }
-
     return transfer(prohibited, fail_fast);
 }
