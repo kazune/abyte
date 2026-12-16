@@ -113,11 +113,9 @@ transfer(const bool prohibited[BYTE_COUNT], bool fail_fast)
         ssize_t count = read(STDIN_FILENO, buffer, sizeof buffer);
         if (count < 0 && errno == EINTR) {
             continue;
-        }
-        if (count < 0) {
+        } else if (count < 0) {
             return io_error("stdin");
-        }
-        if (count == 0) {
+        } else if (count == 0) {
             return violation ? VIOLATION : SUCCESS;
         }
 
